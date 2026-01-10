@@ -7,10 +7,9 @@ Location create_starter_pond(){
     Location newLocation;
     newLocation.fish_count = 3;
     strcpy(newLocation.name, "Pond");
-    
     newLocation.available_fish[0] = create_fish("Bass", 3.0, 1);
-    newLocation.available_fish[1] = create_fish("Bass", 2.0, 2);
-    newLocation.available_fish[2] = create_fish("Bass", 7.0, 3);
+    newLocation.available_fish[1] = create_fish("Trout", 2.0, 2);
+    newLocation.available_fish[2] = create_fish("Catfish", 7.0, 3);
     return newLocation;
 }
 
