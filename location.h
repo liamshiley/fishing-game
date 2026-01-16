@@ -8,6 +8,7 @@ struct Location{
     char name[32];
     Fish available_fish[3];
     int fish_count;
+    int id;
 }typedef Location;
 
 Location get_location(int id);

@@ -7,6 +7,7 @@ typedef struct{
     Inventory inventory;
     float money;
     int current_location_id;
+    bool unlocked_locations[10];
     Pole current_pole;
 }GameState;
 
