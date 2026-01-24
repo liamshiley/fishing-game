@@ -1,5 +1,6 @@
 #include "location.h"
 #include "fish.h"
+#include <stdnoreturn.h>
 #include <string.h>
 #include <stdio.h>
 
@@ -20,5 +21,8 @@ Location get_location(int id){
         case 1: return create_starter_pond();
         default:
             fprintf(stderr, "Invalid location Id");
+            Location null_loc = {0};
+            return null_loc;
     }
+
 }

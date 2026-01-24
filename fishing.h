@@ -2,6 +2,7 @@
 #define FISHING_H
 #include <stdbool.h>
 #include "location.h"
+#include <sys/time.h>
 #include "pole.h"
 
 bool attempt_catch(Pole* pole, Fish* randFish);
