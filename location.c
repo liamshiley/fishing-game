@@ -19,6 +19,10 @@ Location create_starter_pond(){
 Location get_location(int id){
     switch (id) {
         case 1: return create_starter_pond();
+        case 2: 
+        case 3: 
+        case 4:
+        case 5:
         default:
             fprintf(stderr, "Invalid location Id");
             Location null_loc = {0};
