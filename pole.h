@@ -6,6 +6,6 @@ struct Pole{
     int level;
 }typedef Pole;
 
-Pole create_starting_pole();
+Pole create_pole(int level);
 
 #endif

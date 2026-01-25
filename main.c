@@ -1,15 +1,15 @@
 #include "fishing.h"
-#include "location.h"
-#include "pole.h"
+#include "game_state.h"
 #include <time.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <sys/time.h>
-#include <unistd.h>
 #include <termios.h>
+#include <unistd.h>
+
+#define tc_clear_screen() puts("\x1B[2J"); printf("\033[%d;%dH", 0, 0);
 
 static struct termios old_termios, new_termios;
-
 
 void reset_terminal(){
     printf("\e[m");
@@ -17,7 +17,6 @@ void reset_terminal(){
     fflush(stdout);
     tcsetattr(STDIN_FILENO, TCSANOW, &old_termios);
 }
-
 
 void configure_terminal() {
     tcgetattr(STDIN_FILENO, &old_termios);
@@ -34,20 +33,11 @@ void configure_terminal() {
     atexit(reset_terminal);
 }
 
-
 int main(){
     configure_terminal();
     srand(time(NULL));
-    Pole pole = create_starting_pole();
-    Location location = create_starter_pond();
-    Fish randFish = generate_random_fish(&location);
-    attempt_catch(&pole, &randFish);
-    // char c;
-    // struct timeval start, end;
-    // gettimeofday(&start, NULL);
-    // read(STDIN_FILENO, &c, 1);
-    // gettimeofday(&end, NULL);
-    // double seconds = (end.tv_sec - start.tv_sec) + 
-    // (end.tv_usec  - start.tv_usec) / 1000000.0;
-    // printf("%.3f\n", (double) seconds);
+    tc_clear_screen();
+    GameState state = init_game_state();
+    Fish randFish = generate_random_fish(&state.current_location);
+    attempt_catch(&state.current_pole, &randFish);
 }

@@ -2,10 +2,12 @@
 #include "fish.h"
 #include <stdlib.h>
 
-void init_inventory(Inventory* inventory, int max_cap){
-    inventory->count = 0;
-    inventory->maxCap = max_cap;
-    inventory->fish_array = malloc(sizeof(Fish) * max_cap);
+Inventory init_inventory(int max_cap){
+    Inventory inventory;
+    inventory.count = 0;
+    inventory.maxCap = max_cap;
+    inventory.fish_array = malloc(sizeof(Fish) * max_cap);
+    return inventory;
 }
 void free_inventory(Inventory* inventory){
     free(inventory->fish_array);
