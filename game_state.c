@@ -70,6 +70,38 @@ void parse_unlocked_locations(char *line, GameState *state) {
     state->highestLocation = locationCount;
 }
 
+bool save_game(GameState *state) {
+    // Clear file to overwrite it
+    FILE *fp;
+    char *fileName = "save.txt";
+    fp = fopen(fileName, "w");
+    if (fp == NULL) {
+        printf("Error opening file");
+        return false;
+    }
+    // print inventory fish
+
+    for (int i = 0; i < state->inventory.count; i++) {
+        fprintf(fp, "%s %f %d\n", state->inventory.fish_array[i].type,
+                state->inventory.fish_array[i].weight,
+                state->inventory.fish_array[i].rarity);
+    }
+    fprintf(fp, "\n");
+
+    // Location T/F
+    for (int i = 0; i < LOCATION_AMOUNT; i++) {
+        if (i > 0) {
+            fprintf(fp, " ");
+        }
+        fprintf(fp, "%s", state->unlocked_locations[i] ? "ture" : "false");
+    }
+    fprintf(fp, "\n");
+    fprintf(fp, "%f\n", state->money);
+    fprintf(fp, "%d", state->current_pole.level);
+    fclose(fp);
+    return true;
+}
+
 bool load_game(GameState *state) {
     FILE *fp;
     fp = fopen("save.txt", "r");
