@@ -1,11 +1,10 @@
 #include "location.h"
 #include "fish.h"
+#include <stdio.h>
 #include <stdnoreturn.h>
 #include <string.h>
-#include <stdio.h>
 
-
-Location create_starter_pond(){
+Location create_starter_pond() {
     Location newLocation;
     newLocation.fish_count = 3;
     newLocation.id = 1;
@@ -16,17 +15,17 @@ Location create_starter_pond(){
     return newLocation;
 }
 
-Location get_location(int id){
+Location get_location(int id) {
     switch (id) {
-        case 1: return create_starter_pond();
-        case 2: 
-        case 3: 
-        case 4:
-        case 5:
-        default:
-            fprintf(stderr, "Invalid location Id");
-            Location null_loc = {0};
-            return null_loc;
+    case 1:
+        return create_starter_pond();
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+    default:
+        fprintf(stderr, "Invalid location Id");
+        Location null_loc = {0};
+        return null_loc;
     }
-
 }

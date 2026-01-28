@@ -1,9 +1,9 @@
-CC = clang
+CC = cc
 CFLAGS = -Wall -Wextra
 TARGET = fishing_game
-SRCS = fish.c fishing.c game_state.c inventory.c location.c main.c pole.c shop.c
+SRCS = fish.c fishing.c game_state.c inventory.c location.c main.c pole.c shop.c display.c
 OBJS = $(SRCS:.c=.o)
-HEADERS = fish.h fishing.h game_state.h inventory.h location.h main.h pole.h shop.h
+HEADERS = fish.h fishing.h game_state.h inventory.h location.h main.h pole.h shop.h display.h
 
 .SILENT:
 

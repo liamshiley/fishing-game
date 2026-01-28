@@ -10,36 +10,31 @@
 int boat_upgrade_cost[] = {100, 300, 500, 5000};
 int pole_upgrade_cost[] = {20, 30, 40, 60};
 
+void add_money(GameState *state, float amount) { state->money += amount; }
 
-void add_money(GameState* state, float amount){
-    state->money += amount;
-}
+void remove_money(GameState *state, float amount) { state->money -= amount; }
 
-void remove_money(GameState* state, float amount){
-    state->money -= amount;
-}
-
-void shop_menu(GameState* state, int choice){
+void shop_menu(GameState *state, int choice) {
     switch (choice) {
-        case 1:
-            upgrade_boat(state);
-            break;
-        case 2:
-            upgrade_pole(state);
-            break;
-        case 3:
-            return;
-        default:
-            return;
+    case 1:
+        upgrade_boat(state);
+        break;
+    case 2:
+        upgrade_pole(state);
+        break;
+    case 3:
+        return;
+    default:
+        return;
     }
 }
 
-bool upgrade_boat(GameState* state){
-    if (state->highestLocation == 5){
+bool upgrade_boat(GameState *state) {
+    if (state->highestLocation == 5) {
         printf("Youre at the hightst location level!\n");
         return false;
-    } 
-    if(state->money < boat_upgrade_cost[state->highestLocation]){
+    }
+    if (state->money < boat_upgrade_cost[state->highestLocation]) {
         printf("You dont have enough money!\n");
         return false;
     }
@@ -51,12 +46,12 @@ bool upgrade_boat(GameState* state){
     return true;
 }
 
-bool upgrade_pole(GameState *state){
-    if (state->current_pole.level == 5){
+bool upgrade_pole(GameState *state) {
+    if (state->current_pole.level == 5) {
         printf("Youre at the hightst pole level!\n");
         return false;
     }
-    if(state->money < pole_upgrade_cost[state->current_pole.level]){
+    if (state->money < pole_upgrade_cost[state->current_pole.level]) {
         printf("You dont have enough money!\n");
         return false;
     }
@@ -66,10 +61,10 @@ bool upgrade_pole(GameState *state){
     return true;
 }
 
-bool sell_fish(GameState* state, int index){ 
-    if(index >= state->inventory.count){
+bool sell_fish(GameState *state, int index) {
+    if (index >= state->inventory.count) {
         printf("No fish in slot: %d\n", index);
-        return  false;
+        return false;
     }
     Fish fishToSell = state->inventory.fish_array[index];
     float price_of_fish = (float)fishToSell.rarity * fishToSell.weight;

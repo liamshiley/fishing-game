@@ -2,13 +2,14 @@
 
 #define FISH_H
 
-struct Fish{
+typedef struct Fish {
     char type[32];
     float weight;
     int rarity;
-}typedef Fish;
+    int fishId;
+} Fish;
 
-Fish create_fish(const char* type, float weight, int rarity);
-float calculate_price(Fish* fish);
+Fish create_fish(const char *type, float weight, int rarity);
+float calculate_price(Fish *fish);
 
 #endif

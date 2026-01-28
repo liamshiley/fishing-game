@@ -3,16 +3,15 @@
 #include "fish.h"
 #include <stdbool.h>
 
-struct Inventory{
+typedef struct Inventory {
     int count;
     int maxCap;
-    Fish* fish_array;
-}typedef Inventory;
+    Fish *fish_array;
+} Inventory;
 
 Inventory init_inventory(int max_cap);
-bool add_fish(Inventory*, Fish);
-bool remove_fish(Inventory*, int index);
-bool is_full(Inventory*);
-
+bool add_fish(Inventory *, Fish);
+bool remove_fish(Inventory *, int index);
+bool is_full(Inventory *);
 
 #endif
