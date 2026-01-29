@@ -7,20 +7,25 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/types.h>
 #include <unistd.h>
 
 #define LOCATION_AMOUNT 10
 #define INVENTORY_SIZE 20
 
-void init_game_state(GameState *state) {
-    state->current_location = get_location(1);
+bool init_game_state(GameState *state) {
+    Location *loc = get_location(1);
+    if (loc == NULL) {
+        printf("Failed to read location");
+        return false;
+    }
+    state->current_location = loc;
     state->current_pole = create_pole(1);
-    ;
     state->money = 0;
     state->highestLocation = 1;
     state->unlocked_locations[0] = true;
-    state->inventory = init_inventory(20);
-    return;
+    state->inventory = init_inventory(INVENTORY_SIZE);
+    return true;
 }
 
 void parse_pole(char *line, GameState *state) {
@@ -32,6 +37,7 @@ void parse_pole(char *line, GameState *state) {
     }
     buff[index] = '\0';
     int poleLevel = atoi(buff);
+    printf("\n%d\n", poleLevel);
     state->current_pole = create_pole(poleLevel);
 }
 
@@ -51,21 +57,23 @@ void parse_unlocked_locations(char *line, GameState *state) {
     int index = 0;
     char buff[20];
     int locationCount = 0;
-    for (int q = 0; q < 10; q++) {
+    for (int q = 0; q < LOCATION_AMOUNT; q++) {
         int localIndex = 0;
-        while (line[index] != ' ' && line[index] != '\n') {
+        while (line[index] != ';' && line[index] != '\n') {
             buff[localIndex] = line[index];
             localIndex++;
             index++;
         }
         buff[localIndex] = '\0';
-        index++;
-        if (strcmp(buff, "true") == 0) {
+        if (buff[0] == 't') {
             state->unlocked_locations[q] = true;
+            locationCount = q + 1;
         } else {
             state->unlocked_locations[q] = false;
         }
-        locationCount++;
+        if (line[index] != '\0') {
+            index++;
+        }
     }
     state->highestLocation = locationCount;
 }
@@ -79,7 +87,6 @@ bool save_game(GameState *state) {
         printf("Error opening file");
         return false;
     }
-    // print inventory fish
 
     for (int i = 0; i < state->inventory.count; i++) {
         fprintf(fp, "%s %f %d\n", state->inventory.fish_array[i].type,
@@ -91,7 +98,7 @@ bool save_game(GameState *state) {
     // Location T/F
     for (int i = 0; i < LOCATION_AMOUNT; i++) {
         if (i > 0) {
-            fprintf(fp, " ");
+            fprintf(fp, ";");
         }
         fprintf(fp, "%s", state->unlocked_locations[i] ? "ture" : "false");
     }
@@ -105,7 +112,8 @@ bool save_game(GameState *state) {
 bool load_game(GameState *state) {
     FILE *fp;
     fp = fopen("save.txt", "r");
-    char currentLine[100];
+    int lineSize = 100;
+    char currentLine[lineSize];
     if (fp == NULL) {
         printf("Could not open/find file");
         return false;
@@ -114,8 +122,8 @@ bool load_game(GameState *state) {
     bool inventoryInitialized = false;
     int loadState = 0;
     int i = 0;
-    while (fgets(currentLine, 100, fp) != NULL) {
-        if (strlen(currentLine) <= 1 || currentLine[0] == '\n') {
+    while (fgets(currentLine, lineSize, fp) != NULL) {
+        if (strlen(currentLine) < 1 || currentLine[0] == '\n') {
             if (!inventoryInitialized) {
                 inventoryInitialized = true;
                 state->inventory.count = i;
@@ -123,7 +131,6 @@ bool load_game(GameState *state) {
             }
             continue;
         }
-
         if (!inventoryInitialized) {
             int j = 0;
             char name[25];
@@ -159,18 +166,19 @@ bool load_game(GameState *state) {
             switch (loadState) {
             case 0:
                 parse_unlocked_locations(currentLine, state);
+                loadState++;
                 break;
             case 1:
                 parse_money(currentLine, state);
+                loadState++;
                 break;
             case 2:
                 parse_pole(currentLine, state);
+                loadState++;
                 break;
             }
-            loadState++;
         }
     }
-
     fclose(fp);
     return true;
 }

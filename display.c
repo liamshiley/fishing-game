@@ -1,30 +1,74 @@
+#include "display.h"
 #include "fish.h"
+#include "game_state.h"
+#include "location.h"
 #include <stdio.h>
 #include <unistd.h>
 
+void print_location_list(GameState *state) {
+    printf("                               __  __\n");
+    printf("                              |  \\/  | __ _ _ __\n");
+    printf("                              | |\\/| |/ _` | '_ \\\n");
+    printf("                              | |  | | (_| | |_) |\n");
+    printf("                              |_|  |_|\\__,_| .__/\n");
+    printf("                                           |_|\n\n");
+
+    for (int i = 1; i <= 10; i++) {
+        if (state->unlocked_locations[i - 1] == true) {
+            Location *loc = get_location(i);
+            if (loc != NULL) {
+                printf("\t%d) %s\n", i, loc->name);
+            } else {
+                printf("\t%d) Unknown\n", i);
+            }
+        } else {
+            printf("\t%d) Locked\n", i);
+        }
+    }
+}
+
+void print_main_menu() {
+    printf("         ____  ___  _   _ _____   _____ ___ ____  _   _ ___ _  "
+           " _  ____\n");
+    printf("        / ___|/ _ \\| \\ | | ____| |  ___|_ _/ ___|| | | |_ _| \\ "
+           "| |/ ___|\n");
+    printf("       | |  _| | | |  \\| |  _|   | |_   | |\\___ \\| |_| || ||  "
+           "\\| | |  _\n");
+    printf("       | |_| | |_| | |\\  | |___  |  _|  | | ___) |  _  || || |\\  "
+           "| |_| |\n");
+    printf("        \\____|\\___/|_| \\_|_____| |_|   |___|____/|_| |_|___|_| "
+           "\\_|\\____|\n");
+    fflush(STDIN_FILENO);
+    printf("\n");
+    printf("\t1) Go Fishing\n");
+    printf("\t2) Shop\n");
+    printf("\t3) Inventory\n");
+    printf("\t4) Quit");
+}
+
 void print_start_menu() {
-    printf("     ,%%&& %%&& %%\n");
-    printf("   ,%%&%%& %%&%%& %%&\n");
-    printf("  %%& %%&%% &%%&%% %% &%%\n");
-    printf(" %% &%%%% %%&%% &%% %%&%%&,\n");
-    printf(" &%%&%% %%&%%& %%& &%%& %%\n");
-    printf("%%%%& %%&%%& %%&%%&%% %%&%%%%&\n");
-    printf("&%%&%% %%&%% %% %%& &%% %%%%&\n");
-    printf("&& %%&%% %%&%%& %%&%% %%&%%'\n");
-    printf(" '%%&%% %%&%% %%&&%%&%%%%'%%\n");
-    printf("  %% %%& %%& %%&%% &%%%%\n");
-    printf("    `\\%%%%.'  /`%%&'\n");
-    printf("      |    |            /`-._           _\\\\/\n");
-    printf("      |,   |_          /     `-._ ..--~`_\n");
-    printf("      |;   |_`\\_      /  ,\\\\.~`  `-._ -  ^\n");
-    printf("      |;:  |/^}__..-,@   .~`    ~    `o ~\n");
-    printf("      |;:  |(____.-'     '.   ~   -    `    ~\n");
-    printf("      |;:  |  \\ / `\\       //.  -    ^   ~\n");
-    printf("      |;:  |\\ /' /\\_\\_        ~. _ ~   -   //-\n");
-    printf(" jgs\\\\/;:   \\'--' `---`           `\\\\//-\\\\///\n\n");
-    printf("Welcome to 'Gone Fishin'!\n");
-    printf("1) New Game\n2) Load Game\n");
-    printf("3) Quit\n");
+    printf("\t     ,%%&& %%&& %%\n");
+    printf("\t   ,%%&%%& %%&%%& %%&\n");
+    printf("\t  %%& %%&%% &%%&%% %% &%%\n");
+    printf("\t %% &%%%% %%&%% &%% %%&%%&,\n");
+    printf("\t &%%&%% %%&%%& %%& &%%& %%\n");
+    printf("\t%%%%& %%&%%& %%&%%&%% %%&%%%%&\n");
+    printf("\t&%%&%% %%&%% %% %%& &%% %%%%&\n");
+    printf("\t&& %%&%% %%&%%& %%&%% %%&%%'\n");
+    printf("\t '%%&%% %%&%% %%&&%%&%%%%'%%\n");
+    printf("\t  %% %%& %%& %%&%% &%%%%\n");
+    printf("\t    `\\%%%%.'  /`%%&'\n");
+    printf("\t      |    |            /`-._           _\\\\/\n");
+    printf("\t      |,   |_          /     `-._ ..--~`_\n");
+    printf("\t      |;   |_`\\_      /  ,\\\\.~`  `-._ -  ^\n");
+    printf("\t      |;:  |/^}__..-,@   .~`    ~    `o ~\n");
+    printf("\t      |;:  |(____.-'     '.   ~   -    `    ~\n");
+    printf("\t      |;:  |  \\ / `\\       //.  -    ^   ~\n");
+    printf("\t      |;:  |\\ /' /\\_\\_        ~. _ ~   -   //-\n");
+    printf("\t jgs\\\\/;:   \\'--' `---`           `\\\\//-\\\\///\n\n");
+    printf("\tWelcome to 'Gone Fishin'!\n");
+    printf("\t1) New Game\n\t2) Load Game\n");
+    printf("\t3) Quit\n");
 }
 
 void print_cast() {

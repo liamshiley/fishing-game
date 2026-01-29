@@ -1,0 +1,4 @@
+
+ture;false;false;false;false;false;false;false;false;false
+0.000000
+1

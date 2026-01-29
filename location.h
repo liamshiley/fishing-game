@@ -11,7 +11,7 @@ typedef struct Location {
     int id;
 } Location;
 
-Location get_location(int id);
+Location *get_location(int id);
 Location create_starter_pond();
 
 #endif

@@ -14,21 +14,6 @@ void add_money(GameState *state, float amount) { state->money += amount; }
 
 void remove_money(GameState *state, float amount) { state->money -= amount; }
 
-void shop_menu(GameState *state, int choice) {
-    switch (choice) {
-    case 1:
-        upgrade_boat(state);
-        break;
-    case 2:
-        upgrade_pole(state);
-        break;
-    case 3:
-        return;
-    default:
-        return;
-    }
-}
-
 bool upgrade_boat(GameState *state) {
     if (state->highestLocation == 5) {
         printf("Youre at the hightst location level!\n");
@@ -41,7 +26,7 @@ bool upgrade_boat(GameState *state) {
     remove_money(state, boat_upgrade_cost[state->highestLocation]);
     state->highestLocation++;
     state->unlocked_locations[state->highestLocation] = true;
-    Location tempLocation = get_location(state->highestLocation);
+    Location tempLocation = *get_location(state->highestLocation);
     printf("Boat upgraded! You can now travel to %s\n", tempLocation.name);
     return true;
 }

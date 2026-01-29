@@ -7,7 +7,7 @@
 typedef struct {
     Inventory inventory;
     float money;
-    Location current_location;
+    Location *current_location;
     bool unlocked_locations[10];
     int highestLocation;
     Pole current_pole;
@@ -15,6 +15,6 @@ typedef struct {
 
 bool save_game(GameState *state);
 bool load_game(GameState *state);
-void init_game_state(GameState *state);
+bool init_game_state(GameState *state);
 
 #endif
