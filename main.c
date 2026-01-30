@@ -93,7 +93,6 @@ void fishing_loop(int choice, GameState *state) {
 }
 
 void choose_location(char *c, GameState *state) {
-
     tc_clear_screen();
     print_location_list(state);
     fflush(stdout);
