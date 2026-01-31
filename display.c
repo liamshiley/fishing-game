@@ -81,13 +81,13 @@ void print_cast() {
 void print_fish(Fish *fish) {
     switch (fish->fishId) {
     case 3:
-        printf(">={III>\n");
+        printf("\t>={III>\n");
         break;
     case 2:
-        printf("><(((°>\n");
+        printf("\t><(((°>\n");
         break;
     case 1:
-        printf("><(((*>\n");
+        printf("\t><(((*>\n");
         break;
     default:
         printf("Not a valid fish );\n");

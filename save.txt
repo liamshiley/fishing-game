@@ -1,6 +1,5 @@
-Trout 1.944000 2
-Trout 2.348000 2
+Trout 1.496000 2
 
-ture;ture;ture;false;false;false;false;false;false;false
+ture;false;false;false;false;false;false;false;false;false
 0.000000
 1

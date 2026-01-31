@@ -103,8 +103,6 @@ bool attempt_catch(Pole *pole, Fish *randFish) {
     fishNameLower[len] = '\0';
     if (0 < ret) {
         read(STDIN_FILENO, &c, 1);
-        printf("YOU CAUGHT A %s AND ITS %.2f LB'S\n", fishNameUpper,
-               randFish->weight);
         return true;
     } else {
         printf("A %s got away...\n", fishNameLower);

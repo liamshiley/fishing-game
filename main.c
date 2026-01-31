@@ -100,9 +100,16 @@ void fishing_loop(char *c, GameState *state) {
         tc_clear_screen();
         Fish randomFish = generate_random_fish(state->current_location);
         if (attempt_catch(&state->current_pole, &randomFish) == true) {
-            add_fish(&state->inventory, &randomFish);
-            printf("\n\tInventory: %d/%d\n", state->inventory.count,
+            if (add_fish(&state->inventory, &randomFish) == false) {
+                printf(":\n\tYour inventory is full, the %s got away...",
+                       randomFish.type);
+            } else {
+                printf("You caught a %s! It is about %.2f LB's\n",
+                       randomFish.type, randomFish.weight);
+            }
+            printf("\nInventory: %d/%d\n", state->inventory.count,
                    state->inventory.maxCap);
+            printf("\n");
             print_fish(&randomFish);
         }
         sleep(1);
