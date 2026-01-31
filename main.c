@@ -84,44 +84,38 @@ int main_menu(char *c) {
 
 void fishing_loop(char *c, GameState *state) {
     tc_clear_screen();
-    printf("\t1) Cast Line\n\t2) Quit\n");
+    printf("%s:\n", state->current_location->name);
+    printf("\t1) Cast Line\n\t2/q) Quit\n\n\n\tInventory:%d/%d\n",
+           state->inventory.count, state->inventory.maxCap);
     fflush(stdout);
     read(STDIN_FILENO, c, 1);
-    if (*c == 'q') {
+    tcflush(STDIN_FILENO, TCIFLUSH);
+    if (*c == 'q' || *c == '2') {
         game_loop(c, state);
         return;
     }
     int choice = *c - '0';
-    Fish randomFish;
-    if (choice == 1) {
-        randomFish = generate_random_fish(state->current_location);
-    }
     switch (choice) {
     case 1:
-        print_cast();
+        tc_clear_screen();
+        Fish randomFish = generate_random_fish(state->current_location);
         if (attempt_catch(&state->current_pole, &randomFish) == true) {
             add_fish(&state->inventory, &randomFish);
             printf("\n\tInventory: %d/%d\n", state->inventory.count,
                    state->inventory.maxCap);
             print_fish(&randomFish);
-            sleep(1);
-            tcflush(STDIN_FILENO, TCIFLUSH);
-            printf("\nPress anything to return: ");
-            getchar();
-            tcflush(STDIN_FILENO, TCIFLUSH);
-            fishing_loop(c, state);
-        } else {
-            fishing_loop(c, state);
-            return;
         }
-        break;
-    case 2:
-        game_loop(c, state);
+        sleep(1);
+        printf("\nPress anything to return: ");
+        fflush(stdout);
+        tcflush(STDIN_FILENO, TCIFLUSH);
+        read(STDIN_FILENO, c, 1);
+        tcflush(STDIN_FILENO, TCIFLUSH);
+        fishing_loop(c, state);
         return;
     default:
         printf("Invalid option\n");
         sleep(1);
-        tcflush(STDIN_FILENO, TCIFLUSH);
         fishing_loop(c, state);
         return;
     }

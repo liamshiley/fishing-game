@@ -44,7 +44,7 @@ void print_main_menu() {
     printf("\t1) Go Fishing\n");
     printf("\t2) Shop\n");
     printf("\t3) Inventory\n");
-    printf("\t4 or q) Quit");
+    printf("\t4/q) Quit");
 }
 
 void print_start_menu() {

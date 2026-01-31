@@ -1,4 +1,5 @@
 #include "fishing.h"
+#include "display.h"
 #include "fish.h"
 #include <ctype.h>
 #include <stdbool.h>
@@ -43,6 +44,8 @@ Fish generate_random_fish(Location *location) {
 bool attempt_catch(Pole *pole, Fish *randFish) {
     int randTime = (rand() % 10) + 3;
     printf("Casting line!\n");
+    print_cast();
+    printf("----------------------------------------\n\n");
     fflush(stdout);
     sleep(1);
     char c;

@@ -1,7 +1,6 @@
-Trout 1.528000 2
-Trout 2.344000 2
-Bass 2.238000 1
+Trout 1.944000 2
+Trout 2.348000 2
 
-ture;false;false;false;false;false;false;false;false;false
+ture;ture;ture;false;false;false;false;false;false;false
 0.000000
 1
