@@ -22,10 +22,10 @@ bool is_full(Inventory *inventory) {
     return false;
 }
 
-bool add_fish(Inventory *inventory, Fish fish) {
+bool add_fish(Inventory *inventory, Fish *fish) {
     if (is_full(inventory))
         return false;
-    inventory->fish_array[inventory->count] = fish;
+    inventory->fish_array[inventory->count] = *fish;
     inventory->count++;
     return true;
 }

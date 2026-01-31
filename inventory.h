@@ -10,7 +10,7 @@ typedef struct Inventory {
 } Inventory;
 
 Inventory init_inventory(int max_cap);
-bool add_fish(Inventory *, Fish);
+bool add_fish(Inventory *, Fish *fish);
 bool remove_fish(Inventory *, int index);
 bool is_full(Inventory *);
 

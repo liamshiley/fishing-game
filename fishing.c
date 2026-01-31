@@ -14,34 +14,29 @@
     printf("\033[%d;%dH", 0, 0);
 
 Fish generate_random_fish(Location *location) {
-    Fish newFish;
-    int range = location->fish_count * 10;
-    // Between 1 and fish_count
-    int randNum = (rand() % range) + 1;
-    // Weight will be randomly between 20 - 60
-    int randWeight = (rand() % 10) + 1;
-    switch (location->id) {
-    // First location, Pond
-    case 1:
-        if (randNum <= 1) {
-            // Rarity = 3;
-            newFish = location->available_fish[2];
-            newFish.fishId = 3;
-        } else if (randNum <= 20) {
-            // Rarity = 1;
-            newFish = location->available_fish[0];
-            newFish.fishId = 1;
-        } else {
-            // Rarity = 2;
-            newFish = location->available_fish[1];
-            newFish.fishId = 2;
-        }
-        break;
-    default:
-        fprintf(stderr, "Invalid pond ID");
+    if (!location || location->fish_count == 0) {
+        fprintf(stderr, "Invalid location\n");
+        Fish empty = {0};
+        return empty;
     }
-    int randDec = (rand() % 100) + 1;
-    newFish.weight *= randWeight + .01 * randDec;
+
+    int roll = (rand() % 100) + 1;
+
+    int cumulative = 0;
+    int index = 0;
+    for (int i = 0; i < location->fish_count; i++) {
+        cumulative += location->spawn_weights[i];
+        if (roll <= cumulative) {
+            index = i;
+            break;
+        }
+    }
+    Fish newFish = location->available_fish[index];
+    newFish.fishId = index + 1;
+    // Rand weight
+    float min = .7;
+    float variation = min + (rand() % 601) / 1000.0;
+    newFish.weight *= variation;
     return newFish;
 }
 
@@ -50,7 +45,7 @@ bool attempt_catch(Pole *pole, Fish *randFish) {
     printf("Casting line!\n");
     fflush(stdout);
     sleep(1);
-    tc_clear_screen() char c;
+    char c;
     int i = 0;
     bool inputDetected = false;
     while (i < randTime && !inputDetected) {

@@ -1,5 +1,7 @@
 #include "display.h"
+#include "fishing.h"
 #include "game_state.h"
+#include "inventory.h"
 #include "location.h"
 #include <stdbool.h>
 #include <stdio.h>
@@ -80,15 +82,48 @@ int main_menu(char *c) {
     return num;
 }
 
-void fishing_loop(int choice, GameState *state) {
+void fishing_loop(char *c, GameState *state) {
     tc_clear_screen();
-    printf("Traveling to the %s\n", state->current_location->name);
+    printf("\t1) Cast Line\n\t2) Quit\n");
     fflush(stdout);
-    sleep(1);
-    tcflush(STDIN_FILENO, TCIFLUSH);
-    bool fishing = true;
-    while (fishing) {
-        // TODO
+    read(STDIN_FILENO, c, 1);
+    if (*c == 'q') {
+        game_loop(c, state);
+        return;
+    }
+    int choice = *c - '0';
+    Fish randomFish;
+    if (choice == 1) {
+        randomFish = generate_random_fish(state->current_location);
+    }
+    switch (choice) {
+    case 1:
+        print_cast();
+        if (attempt_catch(&state->current_pole, &randomFish) == true) {
+            add_fish(&state->inventory, &randomFish);
+            printf("\n\tInventory: %d/%d\n", state->inventory.count,
+                   state->inventory.maxCap);
+            print_fish(&randomFish);
+            sleep(1);
+            tcflush(STDIN_FILENO, TCIFLUSH);
+            printf("\nPress anything to return: ");
+            getchar();
+            tcflush(STDIN_FILENO, TCIFLUSH);
+            fishing_loop(c, state);
+        } else {
+            fishing_loop(c, state);
+            return;
+        }
+        break;
+    case 2:
+        game_loop(c, state);
+        return;
+    default:
+        printf("Invalid option\n");
+        sleep(1);
+        tcflush(STDIN_FILENO, TCIFLUSH);
+        fishing_loop(c, state);
+        return;
     }
 }
 
@@ -107,18 +142,25 @@ void choose_location(char *c, GameState *state) {
         Location *loc = get_location(choice);
         if (loc == NULL) {
             printf("Invalid location");
-            tcflush(STDIN_FILENO, TCIFLUSH);
             sleep(1);
+            tcflush(STDIN_FILENO, TCIFLUSH);
+
             choose_location(c, state);
             return;
         }
         state->current_location = loc;
-        fishing_loop(choice, state);
+        tc_clear_screen();
+        printf("Traveling to the %s\n", state->current_location->name);
+        fflush(stdout);
+        sleep(1);
+        tcflush(STDIN_FILENO, TCIFLUSH);
+        fishing_loop(c, state);
         return;
     } else {
-        printf("You have not unlocked this location yet!\n");
         tcflush(STDIN_FILENO, TCIFLUSH);
+        printf("You have not unlocked this location yet!\n");
         sleep(1);
+        tcflush(STDIN_FILENO, TCIFLUSH);
         choose_location(c, state);
     }
 }
@@ -126,6 +168,10 @@ void choose_location(char *c, GameState *state) {
 void game_loop(char *c, GameState *state) {
     tc_clear_screen();
     int menuChoice = main_menu(c);
+    if (*c == 'q') {
+        save_game(state);
+        exit(0);
+    }
     switch (menuChoice) {
     case 1:
         choose_location(c, state);
@@ -135,10 +181,12 @@ void game_loop(char *c, GameState *state) {
     case 3:
 
     case 4:
+        save_game(state);
         exit(0);
     default:
         printf("Invalid option");
         game_loop(c, state);
+        return;
     }
 }
 

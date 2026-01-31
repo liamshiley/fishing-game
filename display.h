@@ -4,6 +4,7 @@
 #include "game_state.h"
 
 void print_fish(Fish *fish);
+void print_cast();
 void print_main_menu();
 void print_start_menu();
 void print_location_list(GameState *state);

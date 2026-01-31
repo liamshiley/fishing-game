@@ -25,6 +25,7 @@ void print_location_list(GameState *state) {
             printf("\t%d) Locked\n", i);
         }
     }
+    printf("\t\n\nClick q to go back\n");
 }
 
 void print_main_menu() {
@@ -43,7 +44,7 @@ void print_main_menu() {
     printf("\t1) Go Fishing\n");
     printf("\t2) Shop\n");
     printf("\t3) Inventory\n");
-    printf("\t4) Quit");
+    printf("\t4 or q) Quit");
 }
 
 void print_start_menu() {
@@ -72,9 +73,9 @@ void print_start_menu() {
 }
 
 void print_cast() {
-    printf(" o /──┐");
-    printf("/│\\/   │");
-    printf("/ \\    │");
+    printf(" o /──┐\n");
+    printf("/│\\/   │\n");
+    printf("/ \\    │\n");
 }
 
 void print_fish(Fish *fish) {
