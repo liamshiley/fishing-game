@@ -5,7 +5,7 @@
 #include <stdbool.h>
 
 #define MAX_FISH_PER_LOCATION 10
-
+#define LOCATION_AMOUNT 5
 typedef struct Location {
     char name[32];
     Fish available_fish[MAX_FISH_PER_LOCATION];

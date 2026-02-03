@@ -10,7 +10,6 @@
 #include <sys/types.h>
 #include <unistd.h>
 
-#define LOCATION_AMOUNT 10
 #define INVENTORY_SIZE 20
 
 bool init_game_state(GameState *state) {

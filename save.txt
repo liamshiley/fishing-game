@@ -1,5 +1,6 @@
-Trout 1.496000 2
+500 1 0.000000 3
+Largemouth Bass 3.349500 1
 
-ture;false;false;false;false;false;false;false;false;false
+ture;false;false;false;false
 0.000000
 1

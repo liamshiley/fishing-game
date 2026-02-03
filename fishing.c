@@ -1,7 +1,10 @@
 #include "fishing.h"
 #include "display.h"
 #include "fish.h"
+#include "game_state.h"
+#include "location.h"
 #include <ctype.h>
+#include <math.h>
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdio.h>
@@ -14,19 +17,36 @@
     puts("\x1B[2J");                                                           \
     printf("\033[%d;%dH", 0, 0);
 
-Fish generate_random_fish(Location *location) {
+void get_adjusted_weights(Location *location, Pole *pole,
+                          float *adjustedWeights) {
+    float poleBonus = 1.0 + (pole->level - 1) * .15f;
+
+    for (int i = 0; i < location->fish_count; i++) {
+        float multiplier = 1.0;
+        if (location->available_fish[i].rarity >= 2)
+            multiplier =
+                powf(poleBonus, location->available_fish[i].rarity - 1);
+        adjustedWeights[i] = (location->spawn_weights[i] * multiplier);
+    }
+}
+
+Fish generate_random_fish(Location *location, GameState *state) {
     if (!location || location->fish_count == 0) {
         fprintf(stderr, "Invalid location\n");
         Fish empty = {0};
         return empty;
     }
-
-    int roll = (rand() % 100) + 1;
-
-    int cumulative = 0;
+    float adjustedWeights[location->fish_count];
+    get_adjusted_weights(location, &state->current_pole, adjustedWeights);
+    float total = 0.0;
+    for (int i = 0; i < location->fish_count; i++) {
+        total += adjustedWeights[i];
+    }
+    float roll = (float)rand() / RAND_MAX * total;
+    float cumulative = 0.0;
     int index = 0;
     for (int i = 0; i < location->fish_count; i++) {
-        cumulative += location->spawn_weights[i];
+        cumulative += adjustedWeights[i];
         if (roll <= cumulative) {
             index = i;
             break;
@@ -75,12 +95,8 @@ bool attempt_catch(Pole *pole, Fish *randFish) {
     }
     tc_clear_screen();
     printf("FISH ON THE LINE AFTER %d SECONDS\n", randTime);
-    double threshold;
-    if (pole->level == 1) {
-        threshold = 1.0;
-    } else if (pole->level == 2) {
-        threshold = 2.0;
-    }
+    fflush(stdout);
+    double threshold = pole->threshold;
 
     fd_set readFileDes;
     struct timeval timeout;

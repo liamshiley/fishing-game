@@ -2,6 +2,7 @@
 #define DISPLAY_H
 #include "fish.h"
 #include "game_state.h"
+#include "location.h"
 
 void print_fish(Fish *fish);
 void print_cast();

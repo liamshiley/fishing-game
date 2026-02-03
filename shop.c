@@ -15,7 +15,7 @@ void add_money(GameState *state, float amount) { state->money += amount; }
 void remove_money(GameState *state, float amount) { state->money -= amount; }
 
 bool upgrade_boat(GameState *state) {
-    if (state->highestLocation == 5) {
+    if (state->highestLocation == LOCATION_AMOUNT) {
         printf("Youre at the hightst location level!\n");
         return false;
     }
@@ -32,7 +32,7 @@ bool upgrade_boat(GameState *state) {
 }
 
 bool upgrade_pole(GameState *state) {
-    if (state->current_pole.level == 5) {
+    if (state->current_pole.level == MAX_POLE_LEVEL) {
         printf("Youre at the hightst pole level!\n");
         return false;
     }

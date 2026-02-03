@@ -85,8 +85,10 @@ int main_menu(char *c) {
 void fishing_loop(char *c, GameState *state) {
     tc_clear_screen();
     printf("%s:\n", state->current_location->name);
-    printf("\t1) Cast Line\n\t2/q) Quit\n\n\n\tInventory:%d/%d\n",
-           state->inventory.count, state->inventory.maxCap);
+    printf("\t1) Cast Line\n\t2/q) Quit\n\n\n\tInventory:%d/%d\n\tCurrent "
+           "Pole: %s",
+           state->inventory.count, state->inventory.maxCap,
+           state->current_pole.name);
     fflush(stdout);
     read(STDIN_FILENO, c, 1);
     tcflush(STDIN_FILENO, TCIFLUSH);
@@ -98,7 +100,7 @@ void fishing_loop(char *c, GameState *state) {
     switch (choice) {
     case 1:
         tc_clear_screen();
-        Fish randomFish = generate_random_fish(state->current_location);
+        Fish randomFish = generate_random_fish(state->current_location, state);
         if (attempt_catch(&state->current_pole, &randomFish) == true) {
             if (add_fish(&state->inventory, &randomFish) == false) {
                 printf(":\n\tYour inventory is full, the %s got away...",
@@ -121,7 +123,7 @@ void fishing_loop(char *c, GameState *state) {
         fishing_loop(c, state);
         return;
     default:
-        printf("Invalid option\n");
+        printf("\nInvalid option\n");
         sleep(1);
         fishing_loop(c, state);
         return;
@@ -182,6 +184,7 @@ void game_loop(char *c, GameState *state) {
     case 3:
 
     case 4:
+        free_inventory(&state->inventory);
         save_game(state);
         exit(0);
     default:

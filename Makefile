@@ -1,5 +1,5 @@
 CC = cc
-CFLAGS = -Wall -Wextra
+CFLAGS = -lm -Wall -Wextra
 TARGET = fishing_game
 SRCS = fish.c fishing.c game_state.c inventory.c location.c main.c pole.c shop.c display.c
 OBJS = $(SRCS:.c=.o)
