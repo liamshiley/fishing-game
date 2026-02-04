@@ -1,6 +1,6 @@
 #include "display.h"
-#include "fish.h"
 #include "game_state.h"
+#include "inventory.h"
 #include "location.h"
 #include <stdio.h>
 #include <string.h>
@@ -27,6 +27,22 @@ void print_location_list(GameState *state) {
         }
     }
     printf("\t\n\nClick q to go back\n");
+}
+
+void print_inventory(GameState *state) {
+    if (state->inventory.count < 10) {
+        printf("---------------\n");
+        for (int i = 0; i < state->inventory.count; i++) {
+            printf("|");
+            printf("|");
+            print_fish(&state->inventory.fish_array[i]);
+            printf("|%s", state->inventory.fish_array[i].type);
+        }
+    } else {
+        int rows =
+            (state->inventory.count <= 10 ? 1
+                                          : 1 + state->inventory.count / 10);
+    }
 }
 
 void print_main_menu() {

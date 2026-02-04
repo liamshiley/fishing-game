@@ -90,7 +90,7 @@ bool attempt_catch(Pole *pole, Fish *randFish) {
         i++;
     }
     if (inputDetected) {
-        printf("You reeled in too early\n");
+        printf("\nYou reeled in too early\n");
         return false;
     }
     tc_clear_screen();

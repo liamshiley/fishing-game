@@ -180,7 +180,9 @@ void game_loop(char *c, GameState *state) {
         choose_location(c, state);
         break;
     case 2:
-
+        tc_clear_screen();
+        print_inventory(state);
+        break;
     case 3:
 
     case 4:
