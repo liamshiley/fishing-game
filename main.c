@@ -6,6 +6,7 @@
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include <sys/time.h>
 #include <termios.h>
 #include <time.h>
@@ -167,9 +168,57 @@ void choose_location(char *c, GameState *state) {
         choose_location(c, state);
     }
 }
+void inventory_screen(char *c, GameState *state) {
+    tc_clear_screen();
+    print_inventory(state);
+    printf("\n");
+    printf("\t0/q) Quit\n");
+    printf("\t1-%d) Inspect Fish\n", state->inventory.maxCap);
+    fflush(stdout);
+    tcflush(STDIN_FILENO, TCIFLUSH);
+    int i = 0;
+    char buffer[255];
+    memset(buffer, 0, sizeof(buffer));
+    *c = '\0';
+    printf("\n\tSelection: ");
+    while (read(STDIN_FILENO, c, 1) == 1 && *c != '\n') {
+        if (i == 0 && (*c == 'q' || *c == '0')) {
+            game_loop(c, state);
+            return;
+        }
+        printf("%c", *c);
+        fflush(stdout);
+        buffer[i++] = *c;
+        if (i >= 255) {
+            break;
+        }
+    }
+    buffer[i] = '\0';
+    if (strcmp(buffer, "q") == 0 || strcmp(buffer, "0") == 0) {
+        game_loop(c, state);
+        return;
+    }
+    int choice = atoi(buffer);
+    if (1 > choice || choice > state->inventory.maxCap) {
+        printf("\n\tInvalid option\n");
+        sleep(1);
+        inventory_screen(c, state);
+        return;
+    }
+    // We finally know that the user entered a number within the bounds of their
+    // inventory, Now we need to check if there is even a slot in the inventory
+    // LOL
+    if (choice > state->inventory.count) {
+        printf("\n\t%d: This slot is empty!\n", choice);
+        sleep(1);
+        inventory_screen(c, state);
+        return;
+    }
+}
 
 void game_loop(char *c, GameState *state) {
     tc_clear_screen();
+    tcflush(STDIN_FILENO, TCIFLUSH);
     int menuChoice = main_menu(c);
     if (*c == 'q') {
         save_game(state);
@@ -180,11 +229,10 @@ void game_loop(char *c, GameState *state) {
         choose_location(c, state);
         break;
     case 2:
-        tc_clear_screen();
-        print_inventory(state);
         break;
     case 3:
-
+        inventory_screen(c, state);
+        break;
     case 4:
         free_inventory(&state->inventory);
         save_game(state);
