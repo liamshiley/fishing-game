@@ -5,6 +5,8 @@ Largemouth-Bass 3.297000 1
 Bluegill 0.392500 1
 Koi 7.536000 2
 Largemouth-Bass 3.209500 1
+Bluegill 0.612500 1
+Largemouth-Bass 3.447500 1
 
 ture;false;false;false;false
 0.000000
