@@ -3,6 +3,7 @@
 #include "game_state.h"
 #include "inventory.h"
 #include "location.h"
+#include "shop.h"
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -12,13 +13,15 @@
 #include <time.h>
 #include <unistd.h>
 
+void game_loop(char *c, GameState *state);
+void shop_screen(char *c, GameState *state);
+void fishing_loop(char *c, GameState *state);
+
 #define tc_clear_screen()                                                      \
     puts("\x1B[2J");                                                           \
     printf("\033[%d;%dH", 0, 0);
 
 static struct termios old_termios, new_termios;
-
-void game_loop(char *c, GameState *state);
 
 void reset_terminal() {
     printf("\e[m");
@@ -83,17 +86,29 @@ int main_menu(char *c) {
     return num;
 }
 
+void fishing_operation(char *c, GameState *state) {
+    sleep(1);
+    printf("\n\tPress anything to return: ");
+    fflush(stdout);
+    tcflush(STDIN_FILENO, TCIFLUSH);
+    read(STDIN_FILENO, c, 1);
+    tcflush(STDIN_FILENO, TCIFLUSH);
+    fishing_loop(c, state);
+    return;
+}
+
 void fishing_loop(char *c, GameState *state) {
     tc_clear_screen();
     printf("%s:\n", state->current_location->name);
-    printf("\t1) Cast Line\n\t2/q) Quit\n\n\n\tInventory:%d/%d\n\tCurrent "
+    printf("\t1) Cast Line\n\t2) Display Rarities\n\t3/q) "
+           "Quit\n\n\n\tInventory:%d/%d\n\tCurrent "
            "Pole: %s",
            state->inventory.count, state->inventory.maxCap,
            state->current_pole.name);
     fflush(stdout);
     read(STDIN_FILENO, c, 1);
     tcflush(STDIN_FILENO, TCIFLUSH);
-    if (*c == 'q' || *c == '2') {
+    if (*c == 'q' || *c == '3') {
         game_loop(c, state);
         return;
     }
@@ -115,13 +130,12 @@ void fishing_loop(char *c, GameState *state) {
             printf("\n");
             print_fish(&randomFish);
         }
-        sleep(1);
-        printf("\nPress anything to return: ");
-        fflush(stdout);
-        tcflush(STDIN_FILENO, TCIFLUSH);
-        read(STDIN_FILENO, c, 1);
-        tcflush(STDIN_FILENO, TCIFLUSH);
-        fishing_loop(c, state);
+        fishing_operation(c, state);
+        return;
+    case 2:
+        tc_clear_screen();
+        print_fish_rarities(state->current_location, &state->current_pole);
+        fishing_operation(c, state);
         return;
     default:
         printf("\nInvalid option\n");
@@ -216,6 +230,111 @@ void inventory_screen(char *c, GameState *state) {
     }
 }
 
+void shop_operation(char *c, GameState *state) {
+    sleep(1);
+    printf("\n\tPress anything to return: ");
+    fflush(stdout);
+    tcflush(STDIN_FILENO, TCIFLUSH);
+    read(STDIN_FILENO, c, 1);
+    tcflush(STDIN_FILENO, TCIFLUSH);
+    shop_screen(c, state);
+    return;
+}
+
+void select_fish_to_sell(char *c, GameState *state) {
+    int i = 0;
+    char buffer[255];
+    memset(buffer, 0, sizeof(buffer));
+    *c = '\0';
+    tcflush(STDIN_FILENO, TCIFLUSH);
+    while (read(STDIN_FILENO, c, 1) == 1 && *c != '\n') {
+        printf("%c", *c);
+        fflush(stdout);
+        buffer[i++] = *c;
+        if (i >= 255) {
+            break;
+        }
+    }
+    buffer[i] = '\0';
+    int choice = atoi(buffer);
+
+    if (1 > choice || choice > state->inventory.maxCap) {
+        printf("\n\tInvalid option\n");
+        sleep(1);
+        shop_screen(c, state);
+        return;
+    }
+    // We finally know that the user entered a number within the bounds of their
+    // inventory, Now we need to check if there is even a slot in the inventory
+    // LOL
+    if (choice > state->inventory.count) {
+        printf("\n\t%d: This slot is empty!\n", choice);
+        sleep(1);
+        shop_screen(c, state);
+        return;
+    }
+    Fish newFish = state->inventory.fish_array[choice];
+    float amount = sell_fish(state, choice - 1);
+    if (amount > 0) {
+        printf("\n\tYou sold a %s for %.2f!\n", newFish.type, amount);
+        fflush(stdout);
+    } else {
+        printf("\n\tNo fish to sell!");
+    }
+    return;
+}
+
+void shop_screen(char *c, GameState *state) {
+    tc_clear_screen();
+    print_shop(state);
+    fflush(stdout);
+    tcflush(STDIN_FILENO, TCIFLUSH);
+    read(STDIN_FILENO, c, 1);
+    float amountSoldFor = 0.0;
+    if (*c == 'q' || *c == '5') {
+        game_loop(c, state);
+        return;
+    }
+    int choice = *c - '0';
+    switch (choice) {
+    case 1:
+        if (upgrade_boat(state)) {
+            Location *loc = get_location(state->highestLocation);
+            printf("\n\tYou upgraded your boat! You can now travel to: %s\n",
+                   loc->name);
+        }
+        shop_operation(c, state);
+        return;
+    case 2:
+        upgrade_pole(state);
+        shop_operation(c, state);
+        return;
+    case 3:
+        tc_clear_screen();
+        print_inventory(state);
+        printf("\n\tSelect Fish to Sell: ");
+        fflush(stdout);
+        select_fish_to_sell(c, state);
+        shop_operation(c, state);
+        return;
+    case 4:
+        amountSoldFor = sell_all(state);
+        if (amountSoldFor > 0.0) {
+            printf("\n\tYou sold all your fish for: %.2f", amountSoldFor);
+        } else {
+            printf("\n\tYou got no fish to sell! Keep fishing pal!\n");
+        }
+        shop_operation(c, state);
+        return;
+    default:
+        printf("\n\tInvalid Input");
+        fflush(stdout);
+        sleep(1);
+        shop_screen(c, state);
+        return;
+    }
+}
+
 void game_loop(char *c, GameState *state) {
     tc_clear_screen();
     tcflush(STDIN_FILENO, TCIFLUSH);
@@ -229,6 +348,7 @@ void game_loop(char *c, GameState *state) {
         choose_location(c, state);
         break;
     case 2:
+        shop_screen(c, state);
         break;
     case 3:
         inventory_screen(c, state);

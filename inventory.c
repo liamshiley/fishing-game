@@ -1,6 +1,7 @@
 #include "inventory.h"
 #include "fish.h"
 #include <stdlib.h>
+#include <string.h>
 
 Inventory init_inventory(int max_cap) {
     Inventory inventory;
@@ -36,5 +37,6 @@ bool remove_fish(Inventory *inventory, int index) {
         inventory->fish_array[i] = inventory->fish_array[i + 1];
     }
     inventory->count--;
+    memset(&inventory->fish_array[inventory->count], 0, sizeof(Fish));
     return true;
 }

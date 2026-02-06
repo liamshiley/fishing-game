@@ -2,8 +2,9 @@
 #define SHOP_H
 #include "game_state.h"
 
-bool sell_fish(GameState *state, int index);
+float sell_fish(GameState *state, int index);
 bool upgrade_pole(GameState *state);
 bool upgrade_boat(GameState *state); // upgrade location;
-
+float sell_all(GameState *state);
+int get_upgrade_cost(GameState *state, int i);
 #endif

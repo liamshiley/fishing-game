@@ -54,7 +54,7 @@ Fish generate_random_fish(Location *location, GameState *state) {
     }
     Fish newFish = location->available_fish[index];
     newFish.fishId = index + 1;
-    // Rand weight
+    //  Rand weight
     float min = .7;
     float variation = min + (rand() % 601) / 1000.0;
     newFish.weight *= variation;

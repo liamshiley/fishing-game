@@ -1,10 +1,30 @@
 #include "display.h"
+#include "fishing.h"
 #include "game_state.h"
 #include "inventory.h"
 #include "location.h"
+#include "shop.h"
 #include <stdio.h>
 #include <string.h>
 #include <unistd.h>
+
+void print_fish_rarities(Location *location, Pole *pole) {
+    float adjustedWeights[location->fish_count];
+    get_adjusted_weights(location, pole, adjustedWeights);
+
+    float total = 0.0;
+    for (int i = 0; i < location->fish_count; i++) {
+        total += adjustedWeights[i];
+    }
+
+    printf("\n\t=== %s - Pole Level %d ===\n\n", location->name, pole->level);
+    for (int i = 0; i < location->fish_count; i++) {
+        float percentage = (adjustedWeights[i] / total) * 100.0;
+        printf("\t%-20s | Rarity: %d | Chance: %5.2f%%\n",
+               location->available_fish[i].type,
+               location->available_fish[i].rarity, percentage);
+    }
+}
 
 void print_location_list(GameState *state) {
     printf("                               __  __\n");
@@ -26,34 +46,46 @@ void print_location_list(GameState *state) {
             printf("\t%d) Locked\n", i);
         }
     }
-    printf("\t\n\nClick q to go back\n");
+    printf("\n\n\tClick q to go back\n");
 }
 
 void print_inventory(GameState *state) {
     printf("\n\t╔════════════════════════════════════════╗\n");
-    printf("\t║             INVENTORY: %d/%d            ║\n",
+    printf("\t║             INVENTORY: %d/%-3d           ║\n",
            state->inventory.count, state->inventory.maxCap);
+    printf("\t║ CURRENT FISHING ROD: %-18s║\n", state->current_pole.name);
+    printf("\t║ MONEY: $%-8.2f                       ║\n", state->money);
     printf("\t╠════════════════════════════════════════╣\n");
+
     for (int i = 0; i < state->inventory.maxCap; i++) {
         if (i < state->inventory.count) {
-            if (i >= 9) {
-                printf("\t║ %d.  %-25s %6.2f LB ║\n", i + 1,
-                       state->inventory.fish_array[i].type,
-                       state->inventory.fish_array[i].weight);
-            } else {
-                printf("\t║ %d.  %-24s %6.2f LB ║\n", i + 1,
-                       state->inventory.fish_array[i].type,
-                       state->inventory.fish_array[i].weight);
-            }
+            printf("\t║ %-2d. %-25s %5.2f LB ║\n", i + 1,
+                   state->inventory.fish_array[i].type,
+                   state->inventory.fish_array[i].weight);
+            fflush(stdout);
         } else {
-            if (i >= 9) {
-                printf("\t║ %d. Empty! \t\t\t\t ║\n", i + 1);
-            } else {
-                printf("\t║ %d.  Empty! \t\t\t\t ║\n", i + 1);
-            }
+            printf("\t║ %-2d. Empty!                             ║\n", i + 1);
         }
     }
+
     printf("\t╚════════════════════════════════════════╝\n\n");
+}
+
+void print_shop(GameState *state) {
+    printf("                            ____  _\n");
+    printf("                          / ___|| |__   ___  _ __\n");
+    printf("                          \\___ \\| '_ \\ / _ \\| '_ \\\n");
+    printf("                           ___) | | | | (_) | |_) |\n");
+    printf("                          |____/|_| |_|\\___/| .__/\n");
+    printf("                                            |_|\n");
+
+    printf("\n\tMoney: $%.2f", state->money);
+
+    printf("\n\n\t1) Upgrade Boat [$%d]\n\t2) Upgrade Pole [$%d]\n\t3) Sell "
+           "Fish\n\t4) "
+           "Sell All Fish\n\t5) "
+           "Quit\n",
+           get_upgrade_cost(state, 0), get_upgrade_cost(state, 1));
 }
 
 void print_main_menu() {
