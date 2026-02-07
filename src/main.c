@@ -55,12 +55,26 @@ bool title_menu(char *c, GameState *state) {
         num = *c - '0';
     }
     switch (num) {
-    case 1:
+    case 1: {
+        FILE *check = fopen("save.txt", "r");
+        if (check != NULL) {
+            fclose(check);
+            tc_clear_screen();
+            printf("\n\tWarning: Starting a new game will overwrite your "
+                   "existing save!\n");
+            printf("\tAre you sure? (y/n): ");
+            fflush(stdout);
+            read(STDIN_FILENO, c, 1);
+            if (*c != 'y' && *c != 'Y') {
+                title_menu(c, state);
+                return false;
+            }
+        }
         if (init_game_state(state) == false)
             return false;
         save_game(state);
         return true;
-        break;
+    } break;
     case 2:
         if (load_game(state) == false) {
             printf("Invalid, no saved game");

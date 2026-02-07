@@ -1,5 +1,5 @@
 CC = cc
-CFLAGS = -Wall -Wextra
+CFLAGS = -Wall -Wextra 
 LDFLAGS = -lm
 TARGET = fishing_game
 SRC_DIR = src
