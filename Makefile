@@ -1,7 +1,9 @@
 CC = cc
-CFLAGS = -lm -Wall -Wextra
+CFLAGS = -Wall -Wextra
+LDFLAGS = -lm
 TARGET = fishing_game
-SRCS = fish.c fishing.c game_state.c inventory.c location.c main.c pole.c shop.c display.c
+SRC_DIR = src
+SRCS = $(wildcard $(SRC_DIR)/*.c)
 OBJS = $(SRCS:.c=.o)
 HEADERS = fish.h fishing.h game_state.h inventory.h location.h main.h pole.h shop.h display.h
 
@@ -10,9 +12,9 @@ HEADERS = fish.h fishing.h game_state.h inventory.h location.h main.h pole.h sho
 all: $(TARGET)
 
 $(TARGET): $(OBJS)
-	$(CC) $(CFLAGS) -o $(TARGET) $(OBJS)
+	$(CC) $(CFLAGS) -o $(TARGET) $(OBJS) $(LDFLAGS)
 
-%.o: %.c $(HEADERS)
+$(SRC_DIR)/%.o: $(SRC_DIR)/%.c 
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:

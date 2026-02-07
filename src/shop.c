@@ -6,13 +6,20 @@
 #include <stdbool.h>
 #include <stdio.h>
 
-int boat_upgrade_cost[] = {100, 400, 1200, 3500};
-int pole_upgrade_cost[] = {25, 60, 150, 350};
+int boat_upgrade_cost[] = {200, 600, 1500, 4000};
+int pole_upgrade_cost[] = {50, 120, 300, 650};
 
 int get_upgrade_cost(GameState *state, int i) {
+
     if (i == 0) {
+        if (state->highestLocation == LOCATION_AMOUNT) {
+            return 0;
+        }
         return boat_upgrade_cost[state->highestLocation - 1];
     } else if (i == 1) {
+        if (state->current_pole.level == MAX_POLE_LEVEL) {
+            return 0;
+        }
         return pole_upgrade_cost[state->current_pole.level - 1];
     } else {
         return 0;
@@ -43,11 +50,11 @@ bool upgrade_pole(GameState *state) {
         printf("\tYoure at the hightst pole level!\n");
         return false;
     }
-    if (state->money < pole_upgrade_cost[state->current_pole.level]) {
+    if (state->money < pole_upgrade_cost[state->current_pole.level - 1]) {
         printf("\n\tYou dont have the funds! Keep fishin pal!\n");
         return false;
     }
-    remove_money(state, pole_upgrade_cost[state->current_pole.level]);
+    remove_money(state, pole_upgrade_cost[state->current_pole.level - 1]);
     state->current_pole = create_pole(state->current_pole.level + 1);
     printf("\n\tYou obtained the %s\n", state->current_pole.name);
     return true;

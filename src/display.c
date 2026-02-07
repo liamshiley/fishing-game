@@ -80,12 +80,26 @@ void print_shop(GameState *state) {
     printf("                                            |_|\n");
 
     printf("\n\tMoney: $%.2f", state->money);
+    int upgradeCostBoat = get_upgrade_cost(state, 0);
+    int upgradeCostPole = get_upgrade_cost(state, 1);
+    char boatUpgrade[20];
+    char poleUpgrade[20];
+    if (upgradeCostBoat != 0) {
+        sprintf(boatUpgrade, "%d", upgradeCostBoat);
+    } else {
+        sprintf(boatUpgrade, "%s", "MAX");
+    }
+    if (upgradeCostPole != 0) {
+        sprintf(poleUpgrade, "%d", upgradeCostPole);
+    } else {
+        sprintf(poleUpgrade, "%s", "MAX");
+    }
 
-    printf("\n\n\t1) Upgrade Boat [$%d]\n\t2) Upgrade Pole [$%d]\n\t3) Sell "
+    printf("\n\n\t1) Upgrade Boat [$%s]\n\t2) Upgrade Pole [$%s]\n\t3) Sell "
            "Fish\n\t4) "
            "Sell All Fish\n\t5) "
            "Quit\n",
-           get_upgrade_cost(state, 0), get_upgrade_cost(state, 1));
+           boatUpgrade, poleUpgrade);
 }
 
 void print_main_menu() {
@@ -160,97 +174,97 @@ void print_fish(Fish *fish) {
 
     // Location 2
     else if (strcmp(fish->type, "Catfish") == 0) {
-        printf("  /\\\n");
-        printf(" ><{{{°>\n");
-        printf("  \\/\n");
+        printf("\t   /\\\n");
+        printf("\t  ><{{{°>\n");
+        printf("\t   \\/\n");
     } else if (strcmp(fish->type, "Eel") == 0) {
-        printf(" ~~~~~~°>\n");
+        printf("\t  ~~~~~~°>\n");
     } else if (strcmp(fish->type, "Giant-Catfish") == 0) {
-        printf("    /\\\n");
-        printf(" >--(((((((__°>\n");
-        printf("    \\/\n");
+        printf("\t     /\\\n");
+        printf("\t  >--(((((((__°>\n");
+        printf("\t     \\/\n");
     } else if (strcmp(fish->type, "Alligator") == 0) {
-        printf("        /\\\n");
-        printf(" °<_____((((((((>--\n");
-        printf("        \\/\n");
+        printf("\t    _____  /\\\n");
+        printf("\t  °<_____((((((((>--\n");
+        printf("\t         \\/\n");
     }
 
     // Location 3
     else if (strcmp(fish->type, "Trout") == 0) {
-        printf("  /\\\n");
-        printf(" ><(((°>\n");
-        printf("  \\/\n");
+        printf("\t  /\\\n");
+        printf("\t ><(((°>\n");
+        printf("\t  \\/\n");
     } else if (strcmp(fish->type, "Smallmouth-Bass") == 0) {
-        printf("   /\\\n");
-        printf(" >D(((__°>\n");
-        printf("   \\/\n");
+        printf("\t   /\\\n");
+        printf("\t >D(((__°>\n");
+        printf("\t   \\/\n");
     } else if (strcmp(fish->type, "Walleye") == 0) {
-        printf("  /\\/\\\n");
-        printf(" ><(((((°>\n");
-        printf("  \\/\n");
+        printf("\t  /\\/\\\n");
+        printf("\t ><(((((°>\n");
+        printf("\t  \\/\n");
     } else if (strcmp(fish->type, "Sturgeon") == 0) {
-        printf("    /\\\n");
-        printf(" >===(((((__°>\n");
-        printf("    \\/\n");
+        printf("\t    /\\\n");
+        printf("\t >===(((((__°>\n");
+        printf("\t    \\/\n");
     } else if (strcmp(fish->type, "Bull-Shark") == 0) {
-        printf("      /\\\n");
-        printf(" >-[((((/((°>\n");
-        printf("      \\/\n");
+        printf("\t      /\\\n");
+        printf("\t >-[((((/((°>\n");
+        printf("\t      \\/\n");
     }
 
     // Location 4
     else if (strcmp(fish->type, "Perch") == 0) {
-        printf("  /\\\n");
-        printf(" ><(°>\n");
-        printf("  \\/\n");
+        printf("\t  /\\\n");
+        printf("\t ><(°>\n");
+        printf("\t  \\/\n");
     } else if (strcmp(fish->type, "Bluegill") == 0) {
-        printf("  /\\\n");
-        printf(" )(((°>\n");
-        printf("  \\/\n");
+        printf("\t  /\\\n");
+        printf("\t )(((°>\n");
+        printf("\t  \\/\n");
     } else if (strcmp(fish->type, "Lake-Trout") == 0) {
-        printf("   /\\\n");
-        printf(" >-|(((((__°>\n");
-        printf("   \\/\n");
+        printf("\t   /\\\n");
+        printf("\t >-|(((((__°>\n");
+        printf("\t   \\/\n");
     } else if (strcmp(fish->type, "Alligator-Gar") == 0) {
-        printf("    /\\\n");
-        printf(" >==D(((((((__°>\n");
-        printf("    \\/\n");
+        printf("\t    /\\\n");
+        printf("\t >==D(((((((__°>\n");
+        printf("\t    \\/\n");
     } else if (strcmp(fish->type, "Greenland-Shark") == 0) {
-        printf("        /\\\n");
-        printf(" >--[(((((/(((((__°>\n");
-        printf("        \\/\n");
+        printf("\t        /\\\n");
+        printf("\t >--[(((((/(((((__°>\n");
+        printf("\t        \\/\n");
     }
 
     // Location 5
     else if (strcmp(fish->type, "Brook-Trout") == 0) {
-        printf("  /\\\n");
-        printf(" ><·(°>\n");
-        printf("  \\/\n");
+        printf("\t  /\\\n");
+        printf("\t ><·(°>\n");
+        printf("\t  \\/\n");
     } else if (strcmp(fish->type, "Rainbow-Trout") == 0) {
-        printf("   \033[31m/\\\033[0m\n");
-        printf(" \033[31m>\033[33m<\033[32m(\033[34m(\033[35m(\033[36m°\033["
+        printf("\t   \033[31m/\\\033[0m\n");
+        printf("\t \033[31m>\033[33m<\033[32m(\033[34m(\033[35m(\033[36m°\033["
                "31m>\033[0m\n");
-        printf("   \033[33m\\/\033[0m\n");
+        printf("\t   \033[33m\\/\033[0m\n");
     } else if (strcmp(fish->type, "Chinook-Salmon") == 0) {
-        printf("   /\\\n");
-        printf(" >-(((((__°>\n");
-        printf("   \\/\n");
+        printf("\t   /\\\n");
+        printf("\t >-(((((__°>\n");
+        printf("\t   \\/\n");
     } else if (strcmp(fish->type, "Bull-Trout") == 0) {
-        printf("    /\\\n");
-        printf(" >-·(((((__°>\n");
-        printf("    \\/\n");
+        printf("\t    /\\\n");
+        printf("\t >-·(((((__°>\n");
+        printf("\t    \\/\n");
     } else if (strcmp(fish->type, "Beluga-Sturgeon") == 0) {
-        printf("     /\\\n");
-        printf(" >===(((((((((__°>\n");
-        printf("     \\/\n");
+        printf("\t     /\\\n");
+        printf("\t >===(((((((((__°>\n");
+        printf("\t     \\/\n");
     } else if (strcmp(fish->type, "White-Sturgeon") == 0) {
-        printf("      \033[97m/\\\033[0m\n");
-        printf(" \033[97m>===(((((((((((((__°>\033[0m\n");
-        printf("      \033[97m\\/\033[0m\n");
+        printf("\t      \033[97m/\\\033[0m\n");
+        printf("\t \033[97m>===(((((((((((((__°>\033[0m\n");
+        printf("\t      \033[97m\\/\033[0m\n");
     } else if (strcmp(fish->type, "Oarfish") == 0) {
-        printf("  \033[34m/\\\033[0m\n");
-        printf(" \033[34m>~~~~~~~~~~~~~~~~~~~~~~°>\033[0m\n");
-        printf("  \033[34m\\/\033[0m\n");
+        printf("\t  \033[34m/\\\033[0m\n");
+        printf("\t \033[34m>~~~~~~~~~~~~~~~~~~~~~~°>\033[0m\n");
+        printf("\t  \033[34m\\/\033[0m\n");
     }
     return;
 }

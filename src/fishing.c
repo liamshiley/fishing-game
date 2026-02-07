@@ -63,7 +63,7 @@ Fish generate_random_fish(Location *location, GameState *state) {
 
 bool attempt_catch(Pole *pole, Fish *randFish) {
     int randTime = (rand() % 10) + 3;
-    printf("Casting line!\n");
+    printf("Casting line!\n(Press anything to reel in)\n");
     print_cast();
     printf("----------------------------------------\n\n");
     fflush(stdout);

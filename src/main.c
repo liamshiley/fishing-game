@@ -48,7 +48,12 @@ bool title_menu(char *c, GameState *state) {
     print_start_menu();
     fflush(stdout);
     read(STDIN_FILENO, c, 1);
-    int num = *c - '0';
+    int num = 0;
+    if (*c == 'q') {
+        num = 3;
+    } else {
+        num = *c - '0';
+    }
     switch (num) {
     case 1:
         if (init_game_state(state) == false)
@@ -219,15 +224,28 @@ void inventory_screen(char *c, GameState *state) {
         inventory_screen(c, state);
         return;
     }
-    // We finally know that the user entered a number within the bounds of their
-    // inventory, Now we need to check if there is even a slot in the inventory
-    // LOL
     if (choice > state->inventory.count) {
         printf("\n\t%d: This slot is empty!\n", choice);
         sleep(1);
         inventory_screen(c, state);
         return;
     }
+    tc_clear_screen();
+    printf("\n\n\n");
+    Fish *fish = &state->inventory.fish_array[choice - 1];
+    print_fish(fish);
+    printf("\n");
+    printf("\n\tType: %s\n\tWeight: %.2f\n\tRarity: %d", fish->type,
+           fish->weight, fish->rarity);
+    fflush(stdout);
+    sleep(1);
+    printf("\n\n\tPress anything to return: ");
+    fflush(stdout);
+    tcflush(STDIN_FILENO, TCIFLUSH);
+    read(STDIN_FILENO, c, 1);
+    tcflush(STDIN_FILENO, TCIFLUSH);
+    inventory_screen(c, state);
+    return;
 }
 
 void shop_operation(char *c, GameState *state) {
